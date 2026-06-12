@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mujahudeen | Cybersecurity Professional & Full Stack MERN Developer</title>
+  
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Professional portfolio of Mujahudeen, Cybersecurity Trainer at Livewire & Full Stack MERN Developer. Specializing in Ethical Hacking, AI Development, and Web Security.">
+  <meta name="keywords" content="Mujahudeen, Cybersecurity Trainer, Ethical Hacking, MERN Stack, Full Stack Developer, AI Development, Network Security, Livewire, Portfolio">
+  <meta name="author" content="Mujahudeen">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>">
+
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Background Overlays -->
+  <canvas id="matrix-canvas"></canvas>
+  <div class="cyber-grid"></div>
+  <div class="scanlines"></div>
+
+  <!-- HACKER TERMINAL LOADING SCREEN -->
+  <div id="hacker-loader">
+    <div class="loader-terminal">
+      <div class="loader-header">
+        <div class="loader-dots">
+          <div class="loader-dot"></div>
+          <div class="loader-dot"></div>
+          <div class="loader-dot"></div>
+        </div>
+        <div class="loader-title">SYSTEM DECRYPTOR v3.5</div>
+      </div>
+      <div class="loader-body" id="loader-console">
+        <!-- Lines will be appended dynamically by script.js -->
+      </div>
+    </div>
+    <div class="w-100" style="max-width: 650px;">
+      <div class="progress-bar-container">
+        <div class="progress-fill" id="loader-progress"></div>
+      </div>
+      <div class="loader-text" id="loader-status">Initializing decryption...</div>
+    </div>
+  </div>
+
+  <!-- FIXED NAVIGATION BAR -->
+  <nav class="navbar navbar-expand-lg cyber-navbar fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#home" id="brand-logo">
+        <div class="brand-dot"></div>
+        MUJAHUDEEN<span class="text-white">.SEC</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#cyberNavbar" aria-controls="cyberNavbar" aria-expanded="false" aria-label="Toggle navigation" id="navbar-toggle-btn">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="cyberNavbar">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#home" id="nav-link-home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about" id="nav-link-about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills" id="nav-link-skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services" id="nav-link-services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects" id="nav-link-projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience" id="nav-link-experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications" id="nav-link-certs">Certs</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact" id="nav-link-contact">Contact</a></li>
+        </ul>
+        <div class="ms-lg-3 system-status">
+          <span class="brand-dot"></span>
+          <span class="status-label" id="system-status-indicator">SEC_PORT: ACTIVE</span>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. HERO SECTION -->
+  <section class="hero-sec" id="home">
+    <div class="container">
+      <div class="row align-items-center">
+        <!-- Info Column -->
+        <div class="col-lg-7 text-start reveal">
+          <div class="hero-subtitle">⚡ SECURE CONNECTION ESTABLISHED</div>
+          <h1 class="hero-title text-white">
+            Hi, I'm <br>
+            <span class="glitch-title" data-text="MUJAHUDEEN">MUJAHUDEEN</span>
+          </h1>
+          <h2 class="fs-4 mb-4 text-white">
+            I am a <span id="typing-text" class="text-info"></span><span class="typed-cursor">|</span>
+          </h2>
+          <p class="hero-desc">
+            Cybersecurity Trainer at Livewire and Full Stack MERN Developer. Specialize in conducting ethical hacking labs, mentoring professionals, securing web architectures, and building intelligence-driven software.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#contact" class="cyber-btn cyber-btn-cyan" id="hero-hire-btn">Hire Me</a>
+            <a href="#about" class="cyber-btn cyber-btn-green" id="hero-resume-btn">Access dossier</a>
+          </div>
+        </div>
+        
+        <!-- Interactive Terminal Column -->
+        <div class="col-lg-5 mt-5 mt-lg-0 reveal">
+          <div class="terminal-box" id="hero-terminal">
+            <div class="terminal-bar">
+              <div class="terminal-actions">
+                <div class="terminal-act"></div>
+                <div class="terminal-act"></div>
+                <div class="terminal-act"></div>
+              </div>
+              <div class="terminal-tab">bash - guest@mujahudeen.sec</div>
+            </div>
+            <div class="terminal-body" id="terminal-content">
+              <div class="term-line term-dim">Session loaded: Friday, June 12, 2026</div>
+              <div class="term-line term-dim">Type 'help' to check available commands.</div>
+              <div class="term-line">
+                <span class="term-green">guest@mujahudeen:~$</span> <span class="term-cyan">whoami</span>
+              </div>
+              <div class="term-line">
+                Mujahudeen | Cybersecurity Trainer & Full Stack Developer. Currently lecturing at Livewire.
+              </div>
+              <div class="term-line">
+                <span class="term-green">guest@mujahudeen:~$</span> <span class="term-cyan">cat education.txt</span>
+              </div>
+              <div class="term-line">
+                Degree: BCA (Bachelor of Computer Applications)<br>
+                Institution: TBML College
+              </div>
+              <!-- Input Prompt -->
+              <div class="term-input-row mt-auto">
+                <span class="term-prompt">guest@mujahudeen:~$</span>
+                <input type="text" class="term-input-field" id="terminal-input" placeholder="" autocomplete="off" autofocus>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT ME SECTION -->
+  <section class="section-wrapper" id="about">
+    <div class="container">
+      <div class="sec-header text-center reveal">
+        <span class="sec-tag">IDENTIFICATION</span>
+        <h2 class="sec-title">Dossier: Mujahudeen</h2>
+      </div>
+      
+      <div class="row align-items-center">
+        <!-- Grid / Radar Column -->
+        <div class="col-lg-5 mb-5 mb-lg-0 reveal">
+          <div class="radar-scanner">
+            <div class="radar-sweep"></div>
+            <div class="radar-crosshair"></div>
+            <div class="radar-crosshair vertical"></div>
+            <div class="radar-dots">
+              <div class="radar-target target-1"></div>
+              <div class="radar-target target-2"></div>
+              <div class="radar-target target-3"></div>
+            </div>
+            <div class="position-absolute text-center" style="z-index:3;">
+              <i class="fa-solid fa-user-shield text-success fs-1 mb-2" style="filter: drop-shadow(var(--glow-green));"></i>
+              <div class="font-mono text-success small">SCANNING DOSSIER...</div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Text details -->
+        <div class="col-lg-7 reveal">
+          <h3 class="mb-3 text-white">Cybersecurity Trainer & MERN Architect</h3>
+          <p class="text-secondary mb-4">
+            Hello, I am Mujahudeen. Graduated with a Bachelor of Computer Applications (BCA) from TBML College. My dedication lies in bridging the gaps between high-tier software development and ironclad security strategies. As a Cybersecurity Trainer at Livewire, I engineer ethical hacking labs, lead security awareness sessions, and instruct professionals and students on modern vulnerabilities and defense structures.
+          </p>
+          
+          <div class="row">
+            <div class="col-md-6">
+              <ul class="dossier-grid">
+                <li>
+                  <span class="dossier-label">ROLE:</span>
+                  <span class="dossier-value">Trainer at Livewire</span>
+                </li>
+                <li>
+                  <span class="dossier-label">DEGREE:</span>
+                  <span class="dossier-value">BCA, TBML College</span>
+                </li>
+                <li>
+                  <span class="dossier-label">LOCATION:</span>
+                  <span class="dossier-value">India</span>
+                </li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="dossier-grid">
+                <li>
+                  <span class="dossier-label">STATUS:</span>
+                  <span class="dossier-value text-success">ONLINE</span>
+                </li>
+                <li>
+                  <span class="dossier-label">FOCUS:</span>
+                  <span class="dossier-value">SecOps & MERN</span>
+                </li>
+                <li>
+                  <span class="dossier-label">EXPERIENCE:</span>
+                  <span class="dossier-value">Active Mentorship</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Counter Stats Cards -->
+          <div class="about-stats">
+            <div class="about-stat-box">
+              <div class="stat-num counter-item stat-green" data-target="500">0</div>
+              <div class="stat-label">Students Mentored</div>
+            </div>
+            <div class="about-stat-box">
+              <div class="stat-num counter-item" data-target="50">0</div>
+              <div class="stat-label">Labs Configured</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SKILLS SECTION -->
+  <section class="section-wrapper" id="skills">
+    <div class="container">
+      <div class="sec-header text-center reveal">
+        <span class="sec-tag">CAPABILITIES</span>
+        <h2 class="sec-title">Expertise Matrix</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Skill categories on left -->
+        <div class="col-lg-6 reveal">
+          <div class="cyber-card card-tech cut-corner">
+            <h3 class="mb-4 text-success"><i class="fa-solid fa-shield-halved me-2"></i> Cyber & Security</h3>
+            <p class="text-secondary small mb-4">Core proficiencies in auditing, penetration testing, defensive engineering, and setting up testing sandboxes.</p>
+            
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">Ethical Hacking</span>
+                <span class="skill-pct">95%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill green-fill" data-percent="95"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">Cybersecurity Instruction</span>
+                <span class="skill-pct">90%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill green-fill" data-percent="90"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">Network Security</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill green-fill" data-percent="88"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">Linux Administration</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill green-fill" data-percent="85"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Skill categories on right -->
+        <div class="col-lg-6 reveal">
+          <div class="cyber-card cut-corner">
+            <h3 class="mb-4 text-info"><i class="fa-solid fa-code me-2"></i> Development & AI</h3>
+            <p class="text-secondary small mb-4">Engineering high performance full-stack applications with contemporary JS stacks and building automation models.</p>
+
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">MERN Stack Development</span>
+                <span class="skill-pct">92%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-percent="92"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">JavaScript / Python</span>
+                <span class="skill-pct">88%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-percent="88"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">AI / Automation Models</span>
+                <span class="skill-pct">80%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-percent="80"></div>
+              </div>
+            </div>
+
+            <div class="skill-bar-wrapper">
+              <div class="skill-label-row">
+                <span class="skill-name text-white">Web App Penetration Testing</span>
+                <span class="skill-pct">85%</span>
+              </div>
+              <div class="skill-bar-bg">
+                <div class="skill-bar-fill" data-percent="85"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. SERVICES SECTION -->
+  <section class="section-wrapper" id="services">
+    <div class="container">
+      <div class="sec-header text-center reveal">
+        <span class="sec-tag">SOLUTIONS</span>
+        <h2 class="sec-title">Services Portfolio</h2>
+      </div>
+
+      <div class="row g-4 justify-content-center">
+        <!-- Service 1 -->
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cyber-card card-tech cut-corner">
+            <div class="cyber-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h4 class="cyber-card-title">Cybersecurity Training</h4>
+            <p class="cyber-card-desc">Mentoring individuals on penetration testing methodologies, cryptographic basics, and system hardening strategies with custom curricula.</p>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cyber-card cut-corner">
+            <div class="cyber-card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+            <h4 class="cyber-card-title">Ethical Hacking Labs</h4>
+            <p class="cyber-card-desc">Designing custom vulnerability capture-the-flag environments (CTFs), virtual training ranges, and network simulation setups.</p>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cyber-card card-blue cut-corner">
+            <div class="cyber-card-icon"><i class="fa-solid fa-server"></i></div>
+            <h4 class="cyber-card-title">MERN Stack Architecture</h4>
+            <p class="cyber-card-desc">Building and deploying robust, high-performance web applications using MongoDB, Express, React, and Node.js with secure code frameworks.</p>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cyber-card card-blue cut-corner">
+            <div class="cyber-card-icon"><i class="fa-solid fa-brain"></i></div>
+            <h4 class="cyber-card-title">AI & Automation</h4>
+            <p class="cyber-card-desc">Implementing artificial intelligence scripting, automating log scanning, parsing vulnerabilities, and optimizing analytical tools.</p>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="col-md-6 col-lg-4 reveal">
+          <div class="cyber-card card-tech cut-corner">
+            <div class="cyber-card-icon"><i class="fa-solid fa-file-shield"></i></div>
+            <h4 class="cyber-card-title">Security Auditing</h4>
+            <p class="cyber-card-desc">Performing white-box code checks, configuration evaluations, and web application threat profiling to prevent OWASP Top 10 risks.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. PROJECTS SECTION -->
+  <section class="section-wrapper" id="projects">
+    <div class="container">
+      <div class="sec-header text-center reveal">
+        <span class="sec-tag">OPERATIONS</span>
+        <h2 class="sec-title">Project Registry</h2>
+      </div>
+
+      <!-- Filters -->
+      <div class="project-filters reveal">
+        <button class="filter-btn active" data-filter="all">ALL_SYSTEMS</button>
+        <button class="filter-btn" data-filter="cybersecurity">CYBER_SECURITY</button>
+        <button class="filter-btn" data-filter="mern">MERN_STACK</button>
+        <button class="filter-btn" data-filter="ai">INTELLIGENCE_AI</button>
+      </div>
+
+      <!-- Project Cards Grid -->
+      <div class="row g-4 project-container">
+        <!-- Project 1 (Cybersecurity) -->
+        <div class="col-md-6 col-lg-4 project-item cybersecurity reveal">
+          <div class="cyber-card card-tech project-card cut-corner">
+            <div class="project-img-container">
+              <div class="project-img-placeholder">
+                <div class="project-grid-pattern"></div>
+                <div class="project-img-scan"></div>
+                <i class="fa-solid fa-bug-slash project-icon"></i>
+              </div>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h4 class="cyber-card-title mb-2">Aegis Pentest CTF Sandbox</h4>
+              <p class="cyber-card-desc mb-3">A containerized docker system simulating network vulnerabilities for training security professionals. Set up with mock active directories.</p>
+              <div class="project-tags">
+                <span class="project-tag">Docker</span>
+                <span class="project-tag">Kali Linux</span>
+                <span class="project-tag">Bash</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" class="project-link" rel="noopener"><i class="fa-brands fa-github"></i> GITHUB</a>
+                <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> DEMO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 (MERN) -->
+        <div class="col-md-6 col-lg-4 project-item mern reveal">
+          <div class="cyber-card project-card cut-corner">
+            <div class="project-img-container">
+              <div class="project-img-placeholder">
+                <div class="project-grid-pattern"></div>
+                <div class="project-img-scan"></div>
+                <i class="fa-solid fa-network-wired project-icon"></i>
+              </div>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h4 class="cyber-card-title mb-2">Valkyrie Secure Dashboard</h4>
+              <p class="cyber-card-desc mb-3">Full-stack administrative console displaying real-time metrics. Integrates JWT encryption, rate limiting, and secure sessions.</p>
+              <div class="project-tags">
+                <span class="project-tag">MongoDB</span>
+                <span class="project-tag">React</span>
+                <span class="project-tag">NodeJS</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" class="project-link" rel="noopener"><i class="fa-brands fa-github"></i> GITHUB</a>
+                <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> DEMO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 (AI) -->
+        <div class="col-md-6 col-lg-4 project-item ai reveal">
+          <div class="cyber-card card-blue project-card cut-corner">
+            <div class="project-img-container">
+              <div class="project-img-placeholder">
+                <div class="project-grid-pattern"></div>
+                <div class="project-img-scan"></div>
+                <i class="fa-solid fa-robot project-icon"></i>
+              </div>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h4 class="cyber-card-title mb-2">Cerberus Log Parser AI</h4>
+              <p class="cyber-card-desc mb-3">Machine learning intelligence model monitoring server logs, classifying traffic anomalies, and alerts on network probing.</p>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">SciKit-Learn</span>
+                <span class="project-tag">API</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" class="project-link" rel="noopener"><i class="fa-brands fa-github"></i> GITHUB</a>
+                <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> DEMO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 (Cybersecurity) -->
+        <div class="col-md-6 col-lg-4 project-item cybersecurity reveal">
+          <div class="cyber-card card-tech project-card cut-corner">
+            <div class="project-img-container">
+              <div class="project-img-placeholder">
+                <div class="project-grid-pattern"></div>
+                <div class="project-img-scan"></div>
+                <i class="fa-solid fa-fingerprint project-icon"></i>
+              </div>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h4 class="cyber-card-title mb-2">Sentinel Port Scanner</h4>
+              <p class="cyber-card-desc mb-3">Multithreaded, hyperfast command-line port scan and service footprint utility mapping vulnerable ports on local subnets.</p>
+              <div class="project-tags">
+                <span class="project-tag">Python</span>
+                <span class="project-tag">Sockets</span>
+                <span class="project-tag">Security</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" class="project-link" rel="noopener"><i class="fa-brands fa-github"></i> GITHUB</a>
+                <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> DEMO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 5 (MERN) -->
+        <div class="col-md-6 col-lg-4 project-item mern reveal">
+          <div class="cyber-card project-card cut-corner">
+            <div class="project-img-container">
+              <div class="project-img-placeholder">
+                <div class="project-grid-pattern"></div>
+                <div class="project-img-scan"></div>
+                <i class="fa-solid fa-key project-icon"></i>
+              </div>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h4 class="cyber-card-title mb-2">Vault Lock Manager</h4>
+              <p class="cyber-card-desc mb-3">A MERN stack credential safety locker implementing double cryptographic encryption layers in storage databases.</p>
+              <div class="project-tags">
+                <span class="project-tag">MERN</span>
+                <span class="project-tag">CryptoJS</span>
+                <span class="project-tag">Auth</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" class="project-link" rel="noopener"><i class="fa-brands fa-github"></i> GITHUB</a>
+                <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> DEMO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 6 (AI) -->
+        <div class="col-md-6 col-lg-4 project-item ai reveal">
+          <div class="cyber-card card-blue project-card cut-corner">
+            <div class="project-img-container">
+              <div class="project-img-placeholder">
+                <div class="project-grid-pattern"></div>
+                <div class="project-img-scan"></div>
+                <i class="fa-solid fa-shield-cat project-icon"></i>
+              </div>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h4 class="cyber-card-title mb-2">Automated Alert Handler</h4>
+              <p class="cyber-card-desc mb-3">AI assistant script parsing event reports, matching heuristics, and executing system isolation flags in virtual sandboxes.</p>
+              <div class="project-tags">
+                <span class="project-tag">AI Agent</span>
+                <span class="project-tag">API Integration</span>
+                <span class="project-tag">SecOps</span>
+              </div>
+              <div class="project-links">
+                <a href="https://github.com" target="_blank" class="project-link" rel="noopener"><i class="fa-brands fa-github"></i> GITHUB</a>
+                <a href="#" class="project-link"><i class="fa-solid fa-arrow-up-right-from-square"></i> DEMO</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. EXPERIENCE SECTION -->
+  <section class="section-wrapper" id="experience">
+    <div class="container">
+      <div class="sec-header text-center reveal">
+        <span class="sec-tag">TIMELINE</span>
+        <h2 class="sec-title">Security & Training Service</h2>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-10 reveal">
+          <div class="timeline">
+            <!-- Timeline Item 1 -->
+            <div class="timeline-item">
+              <div class="timeline-marker"></div>
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-title">Cybersecurity Trainer</h3>
+                  <span class="timeline-org">Livewire</span>
+                </div>
+                <span class="timeline-date">2024 - PRESENT</span>
+              </div>
+              <div class="timeline-desc">
+                <p>Leading and coordinating security coursework and ethical hacking directives. Providing technical training for corporate groups, students, and technology departments.</p>
+                <ul>
+                  <li>Instructing modules in penetration testing, network defense architecture, and secure full-stack structures.</li>
+                  <li>Configuring cyber-range environments, capture-the-flag (CTF) boxes, and virtualization testing sandboxes.</li>
+                  <li>Conducting system vulnerability audits and threat profile reviews with training labs.</li>
+                  <li>Mentoring over 500 trainees on defensive measures and modern threat mitigations.</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Timeline Item 2 -->
+            <div class="timeline-item">
+              <div class="timeline-marker" style="border-color: var(--neon-cyan); box-shadow: var(--glow-cyan);"></div>
+              <div class="timeline-header">
+                <div>
+                  <h3 class="timeline-title">BCA Graduate</h3>
+                  <span class="timeline-org">TBML College</span>
+                </div>
+                <span class="timeline-date">2021 - 2024</span>
+              </div>
+              <div class="timeline-desc">
+                <p>Acquired strong computational theory foundation and development fundamentals. Active coordinator for college technology programs.</p>
+                <ul>
+                  <li>Completed training modules in Database Systems, Data Structures, and Python Programming.</li>
+                  <li>Spearheaded research seminars in cryptography algorithms and MERN web configurations.</li>
+                  <li>Developed dynamic web frameworks and system administration dashboards for college departments.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. CERTIFICATIONS SECTION -->
+  <section class="section-wrapper" id="certifications">
+    <div class="container">
+      <div class="sec-header text-center reveal">
+        <span class="sec-tag">VERIFICATIONS</span>
+        <h2 class="sec-title">Credentials Registry</h2>
+      </div>
+
+      <div class="row g-4">
+        <!-- Cert 1 -->
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="cyber-card card-tech cert-card cut-corner">
+            <div class="cert-badge"><i class="fa-solid fa-user-ninja"></i></div>
+            <h4 class="cyber-card-title fs-5">Ethical Hacker</h4>
+            <div class="cert-issuer">EC-Council Syllabus</div>
+          </div>
+        </div>
+
+        <!-- Cert 2 -->
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="cyber-card card-tech cert-card cut-corner">
+            <div class="cert-badge"><i class="fa-solid fa-circle-check"></i></div>
+            <h4 class="cyber-card-title fs-5">CompTIA Sec+ Equivalent</h4>
+            <div class="cert-issuer">Security Engineering</div>
+          </div>
+        </div>
+
+        <!-- Cert 3 -->
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="cyber-card cert-card cut-corner">
+            <div class="cert-badge"><i class="fa-solid fa-code-compare"></i></div>
+            <h4 class="cyber-card-title fs-5">MERN Architecture</h4>
+            <div class="cert-issuer">JavaScript Guild</div>
+          </div>
+        </div>
+
+        <!-- Cert 4 -->
+        <div class="col-md-6 col-lg-3 reveal">
+          <div class="cyber-card cert-card cut-corner">
+            <div class="cert-badge"><i class="fa-solid fa-brain"></i></div>
+            <h4 class="cyber-card-title fs-5">AI Integration Specialist</h4>
+            <div class="cert-issuer">Machine Intelligence</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT SECTION -->
+  <section class="section-wrapper" id="contact">
+    <div class="container">
+      <div class="sec-header text-center reveal">
+        <span class="sec-tag">TRANSMISSION</span>
+        <h2 class="sec-title">Establish Link</h2>
+      </div>
+
+      <div class="row g-5">
+        <!-- Contact details -->
+        <div class="col-lg-5 reveal">
+          <h3 class="mb-4 text-white">Direct Line</h3>
+          <p class="text-secondary mb-4">
+            If you need training seminars, security auditing, secure MERN development, or just want to collaborate on artificial intelligence algorithms, drop a line. The portal is open.
+          </p>
+
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div class="contact-info-details">
+                <h5>SECURE_MAIL</h5>
+                <p><a href="mailto:mujahudeen@example.com" id="contact-email-link">mujahudeen@example.com</a></p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-solid fa-phone"></i></div>
+              <div class="contact-info-details">
+                <h5>SECURE_CALL</h5>
+                <p>+91 98765 43210</p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-brands fa-linkedin-in"></i></div>
+              <div class="contact-info-details">
+                <h5>LINKEDIN</h5>
+                <p><a href="https://linkedin.com" target="_blank" rel="noopener" id="contact-linkedin-link">mujahudeen-sec</a></p>
+              </div>
+            </div>
+
+            <div class="contact-info-item">
+              <div class="contact-info-icon"><i class="fa-brands fa-github"></i></div>
+              <div class="contact-info-details">
+                <h5>GITHUB_VAULT</h5>
+                <p><a href="https://github.com" target="_blank" rel="noopener" id="contact-github-link">mujahudeen-git</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form portal -->
+        <div class="col-lg-7 reveal">
+          <div class="cyber-card cut-corner">
+            <h3 class="mb-4 text-white"><i class="fa-solid fa-envelope-open-text me-2 text-info"></i> Submit Payload</h3>
+            
+            <form id="contactForm" class="cyber-form" novalidate>
+              <div class="form-group">
+                <label for="form-name">Sender Alias</label>
+                <input type="text" class="form-control" id="form-name" placeholder="E.g., Agent 00" required>
+                <div class="invalid-feedback">Alias signature required.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-email">Payload Return Target (Email)</label>
+                <input type="email" class="form-control" id="form-email" placeholder="agent@agency.sec" required>
+                <div class="invalid-feedback">Return target email required.</div>
+              </div>
+
+              <div class="form-group">
+                <label for="form-message">Encrypted Payload Message</label>
+                <textarea class="form-control" id="form-message" rows="5" placeholder="Decrypt transmission guidelines..." required></textarea>
+                <div class="invalid-feedback">Transmission load can't be empty.</div>
+              </div>
+
+              <button type="submit" class="cyber-btn cyber-btn-cyan w-100 mt-2" id="contact-submit-btn">
+                <i class="fa-solid fa-paper-plane me-2"></i> Transmit Packet
+              </button>
+            </form>
+
+            <div id="form-feedback-alert" class="mt-3 d-none">
+              <div class="p-3 border rounded text-center font-mono small">
+                <!-- Javascript fills success or fail messages -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. FOOTER -->
+  <footer class="cyber-footer">
+    <div class="container">
+      <div class="social-links">
+        <a href="https://github.com" target="_blank" class="social-btn" rel="noopener" id="footer-github"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com" target="_blank" class="social-btn" rel="noopener" id="footer-linkedin"><i class="fa-brands fa-linkedin-in"></i></a>
+        <a href="mailto:mujahudeen@example.com" class="social-btn" id="footer-mail"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+      <p class="footer-copy">
+        [SYS_COPYRIGHT] &copy; 2026 MUJAHUDEEN | ALL RIGOROUSLY CONTROLLED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Floating Navigation Controls -->
+  <div class="scroll-top-btn" id="scrollTopBtn" title="Return to Top">
+    <i class="fa-solid fa-chevron-up"></i>
+  </div>
+
+  <div class="audio-control" id="audioToggleBtn" title="Toggle audio feedback">
+    <i class="fa-solid fa-volume-xmark audio-icon" id="audioIcon"></i>
+    <span class="audio-label" id="audioLabel">Synth: OFF</span>
+  </div>
+
+  <!-- jQuery CDN -->
+  <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+  
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  
+  <!-- Custom JS -->
+  <script src="script.js"></script>
+</body>
+</html>
